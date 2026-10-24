@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-config-title-suffix="Search Transport">Loading… · Transport Portal</title>
+  <meta name="description" content="Search college bus routes and pickup points by bus number, route or location." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="search">
+
+  <div class="topbar">
+    <div class="container">
+      <span>Transport office hours: <span data-config="transportOfficeHours"></span></span>
+      <span>Need help? <a href="mailto:transport@example.edu" data-config-href="contactEmail" data-config="contactEmail" style="color:inherit"></a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 16V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9" stroke="#14213D" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="4" y="7" width="16" height="9" rx="1.5" stroke="#14213D" stroke-width="1.8"/>
+            <circle cx="8" cy="19" r="1.6" fill="#14213D"/>
+            <circle cx="16" cy="19" r="1.6" fill="#14213D"/>
+            <path d="M4 12h16" stroke="#14213D" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong data-config="collegeName">College</strong>
+          <small data-config="portalName">Transport Portal</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <nav class="main-nav">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="routes.html" data-nav="routes">Bus Routes</a>
+        <a href="pickup-points.html" data-nav="pickup">Pickup Points</a>
+        <a href="search.html" data-nav="search">Search</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-intro">
+      <div class="container">
+        <h1>Search Transport</h1>
+        <p>Search by bus number, bus name, route, starting point, destination or pickup point. Results update as you type.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="search-hero">
+          <div class="search-input-row">
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Try “Tambaram”, “Bus 01” or “Chromepet”…"
+              aria-label="Search buses and pickup points"
+              autocomplete="off"
+            />
+            <button type="button" class="btn btn-outline" id="clearSearch">Clear</button>
+          </div>
+
+          <div class="filter-bar" style="margin-bottom:0;">
+            <div class="field">
+              <label for="routeFilter">Route</label>
+              <select id="routeFilter">
+                <option value="">All routes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="busFilter">Bus</label>
+              <select id="busFilter">
+                <option value="">All buses</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-meta" id="resultsMeta"></div>
+        <div id="searchResults">
+          <!-- filled by search.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h5 data-config="collegeName">College</h5>
+          <p data-config="shortDescription">Description.</p>
+        </div>
+        <div>
+          <h5>Quick links</h5>
+          <a href="routes.html">Bus Routes</a>
+          <a href="pickup-points.html">Pickup Points</a>
+          <a href="search.html">Search Transport</a>
+        </div>
+        <div>
+          <h5>Contact</h5>
+          <a href="mailto:transport@example.edu" data-config-href="contactEmail" data-config="contactEmail"></a>
+          <a href="tel:0000000000" data-config-href="contactPhone" data-config="contactPhone"></a>
+          <span data-config="transportOfficeHours"></span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> <span data-config="collegeName">College</span> Transport Portal</span>
+        <span>Information portal only — not a live tracking service</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

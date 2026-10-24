@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-config-title-suffix="Pickup Points">Loading… · Transport Portal</title>
+  <meta name="description" content="College bus pickup points, bus numbers and pickup timings." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="pickup">
+
+  <div class="topbar">
+    <div class="container">
+      <span>Transport office hours: <span data-config="transportOfficeHours"></span></span>
+      <span>Need help? <a href="mailto:transport@example.edu" data-config-href="contactEmail" data-config="contactEmail" style="color:inherit"></a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 16V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9" stroke="#14213D" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="4" y="7" width="16" height="9" rx="1.5" stroke="#14213D" stroke-width="1.8"/>
+            <circle cx="8" cy="19" r="1.6" fill="#14213D"/>
+            <circle cx="16" cy="19" r="1.6" fill="#14213D"/>
+            <path d="M4 12h16" stroke="#14213D" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong data-config="collegeName">College</strong>
+          <small data-config="portalName">Transport Portal</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <nav class="main-nav">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="routes.html" data-nav="routes">Bus Routes</a>
+        <a href="pickup-points.html" data-nav="pickup">Pickup Points</a>
+        <a href="search.html" data-nav="search">Search</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-intro">
+      <div class="container">
+        <h1>Pickup Points</h1>
+        <p>Find your pickup location, the bus that stops there, and the scheduled pickup time.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="field">
+            <label for="busFilterPage">Filter by bus</label>
+            <select id="busFilterPage">
+              <option value="">All buses</option>
+            </select>
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <label>&nbsp;</label>
+            <span id="pickupCount" style="color:var(--ink-soft); font-size:0.88rem;"></span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="pickup-table">
+            <thead>
+              <tr>
+                <th>Pickup location</th>
+                <th>Bus</th>
+                <th>Pickup time</th>
+              </tr>
+            </thead>
+            <tbody id="pickupTableBody">
+              <!-- filled by app.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pickup-cards" id="pickupCards">
+          <!-- filled by app.js, shown on mobile -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h5 data-config="collegeName">College</h5>
+          <p data-config="shortDescription">Description.</p>
+        </div>
+        <div>
+          <h5>Quick links</h5>
+          <a href="routes.html">Bus Routes</a>
+          <a href="pickup-points.html">Pickup Points</a>
+          <a href="search.html">Search Transport</a>
+        </div>
+        <div>
+          <h5>Contact</h5>
+          <a href="mailto:transport@example.edu" data-config-href="contactEmail" data-config="contactEmail"></a>
+          <a href="tel:0000000000" data-config-href="contactPhone" data-config="contactPhone"></a>
+          <span data-config="transportOfficeHours"></span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> <span data-config="collegeName">College</span> Transport Portal</span>
+        <span>Information portal only — not a live tracking service</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    window.PAGE_INIT = function () {
+      var tableBody = qs("#pickupTableBody");
+      var cardWrap = qs("#pickupCards");
+      var select = qs("#busFilterPage");
+      var countEl = qs("#pickupCount");
+
+      buses.forEach(function (b) {
+        var opt = document.createElement("option");
+        opt.value = b.number;
+        opt.textContent = b.number + " — " + b.name;
+        select.appendChild(opt);
+      });
+
+      function render() {
+        var val = select.value;
+        var list = val
+          ? pickupPoints.filter(function (p) { return p.bus === val; })
+          : pickupPoints.slice().sort(function (a, b) { return timeToMinutes(a.time) - timeToMinutes(b.time); });
+
+        if (!list.length) {
+          tableBody.closest(".table-wrap").style.display = "none";
+          cardWrap.innerHTML = noResultsHTML("No pickup points found for this bus.");
+        } else {
+          tableBody.closest(".table-wrap").style.display = "";
+          renderPickupList(list, tableBody, cardWrap);
+        }
+        countEl.textContent = list.length + " of " + pickupPoints.length + " pickup points shown";
+      }
+
+      select.addEventListener("change", render);
+      render();
+    };
+  </script>
+</body>
+</html>
