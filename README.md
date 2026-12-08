@@ -1,5 +1,7 @@
 # College Transport Information Portal
 
+Project link: https://college-transport-portal-plum.vercel.app/
+
 A simple, static information portal that lets students and faculty look up
 college bus routes, pickup points and pickup timings — with a working live
 search/filter — no login, no backend, no database.
